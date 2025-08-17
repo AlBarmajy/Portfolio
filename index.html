@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahmoud Salah Abdelazim | React Frontend Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutral & Teal -->
+    <!-- Application Structure Plan: A single-page, vertical-scrolling application with a fixed navigation header. The structure is thematic: Home (Hero), About, USP, Skills, Experience, Projects, and Contact. This linear, story-like flow is highly intuitive for a personal portfolio, allowing recruiters and visitors to progressively learn about the candidate's journey and capabilities. The fixed navigation provides immediate access to any section, enhancing usability. Interactions like smooth scrolling and dynamic skill card generation make the experience modern and engaging. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: List of technical skills. -> Goal: Organize/Inform. -> Viz/Method: A responsive grid of styled cards. -> Interaction: Subtle hover effects on cards. -> Justification: Visually more engaging and scannable than a simple text list. -> Library/Method: Dynamic generation with Vanilla JS from a data array, styled with Tailwind CSS.
+        - Report Info: Project details. -> Goal: Inform/Showcase. -> Viz/Method: Project cards with placeholder image, description, tech stack, and a link. -> Interaction: Live link to the project. -> Justification: Provides a clear, structured summary of practical work. -> Library/Method: HTML/Tailwind CSS.
+        - Report Info: Career/Education sections. -> Goal: Inform. -> Viz/Method: Clean, well-spaced text blocks with clear headings. -> Interaction: None needed. -> Justification: Prioritizes readability for important background information. -> Library/Method: HTML/Tailwind CSS.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #3C3C3C;
+            background: linear-gradient(-45deg, #fdfbf6, #f3e9e1, #e1e8f0, #f6f8fa);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .nav-link.active {
+            color: #14B8A6;
+            font-weight: 500;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50%;
+            height: 3px;
+            background-color: #14B8A6;
+            border-radius: 2px;
+        }
+
+        .animated-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .animated-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <header id="header"
+        class="bg-white/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-xl font-bold text-gray-800">Mahmoud Salah</a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home"
+                    class="nav-link text-gray-600 hover:text-teal-500 transition-colors duration-300">Home</a>
+                <a href="#about"
+                    class="nav-link text-gray-600 hover:text-teal-500 transition-colors duration-300">About</a>
+                <a href="#usp" class="nav-link text-gray-600 hover:text-teal-500 transition-colors duration-300">Why
+                    Me?</a>
+                <a href="#skills"
+                    class="nav-link text-gray-600 hover:text-teal-500 transition-colors duration-300">Skills</a>
+                <a href="#experience"
+                    class="nav-link text-gray-600 hover:text-teal-500 transition-colors duration-300">Experience</a>
+                <a href="#projects"
+                    class="nav-link text-gray-600 hover:text-teal-500 transition-colors duration-300">Projects</a>
+                <a href="#contact"
+                    class="nav-link text-gray-600 hover:text-teal-500 transition-colors duration-300">Contact</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-gray-800 focus:outline-none">
+                <span class="w-6 h-0.5 bg-gray-800 block mb-1.5"></span>
+                <span class="w-6 h-0.5 bg-gray-800 block"></span>
+                <span class="w-4 h-0.5 bg-gray-800 block mt-1.5"></span>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white">
+            <a href="#home" class="block py-2 px-6 text-sm text-gray-700 hover:bg-teal-50">Home</a>
+            <a href="#about" class="block py-2 px-6 text-sm text-gray-700 hover:bg-teal-50">About</a>
+            <a href="#usp" class="block py-2 px-6 text-sm text-gray-700 hover:bg-teal-50">Why Me?</a>
+            <a href="#skills" class="block py-2 px-6 text-sm text-gray-700 hover:bg-teal-50">Skills</a>
+            <a href="#experience" class="block py-2 px-6 text-sm text-gray-700 hover:bg-teal-50">Experience</a>
+            <a href="#projects" class="block py-2 px-6 text-sm text-gray-700 hover:bg-teal-50">Projects</a>
+            <a href="#contact" class="block py-2 px-6 text-sm text-gray-700 hover:bg-teal-50">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="min-h-screen flex items-center pt-20 animated-section">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-800 leading-tight">Mahmoud Salah Abdelazim</h1>
+                <p class="mt-4 text-lg md:text-xl text-teal-600 font-medium">React Frontend Web Developer | Computer
+                    Science & AI Student</p>
+                <p class="mt-6 max-w-3xl mx-auto text-gray-600">
+                    A passionate developer building clean, efficient, and user-friendly digital experiences. I blend
+                    technical skill with a strong focus on user experience to create applications that are not only
+                    functional but also intuitive and impactful.
+                </p>
+                <a href="#projects"
+                    class="mt-8 inline-block bg-teal-500 text-white font-bold py-3 px-8 rounded-lg hover:bg-teal-600 transition-transform duration-300 hover:scale-105">View
+                    My Work</a>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 animated-section">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title text-3xl font-bold text-center mb-12">About Me</h2>
+                <div class="max-w-4xl mx-auto bg-white/70 backdrop-blur-sm p-8 rounded-xl shadow-md">
+                    <p class="text-lg font-semibold text-gray-800 mb-4">Hello! I'm Mahmoud Salah Abdelazim,</p>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        A junior-year Computer Science and AI student at Banha University with a deep passion for
+                        programming and a growing interest in the field of cybersecurity.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        While my academic foundation is in computer science, I am actively honing my practical skills as
+                        a React Frontend Web Developer through the prestigious **Digital Egypt Pioneers Initiative
+                        (DEPI)**. I thrive in collaborative, team-based environments and am always eager to apply my
+                        knowledge to build real-world projects. I am driven by a desire to constantly push my limits,
+                        learn new technologies, and stay ahead in the ever-evolving world of tech.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="usp" class="py-20 animated-section">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title text-3xl font-bold text-center mb-16">My Unique Value</h2>
+                <div class="grid md:grid-cols-3 gap-10 max-w-6xl mx-auto">
+                    <div
+                        class="text-center p-6 bg-white/70 backdrop-blur-sm rounded-lg shadow-md transition-transform duration-300 hover:-translate-y-2">
+                        <div class="text-4xl mb-4">🎓</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Academic & Practical Fusion</h3>
+                        <p class="text-gray-600">
+                            I merge a strong Computer Science & AI academic foundation with intensive, hands-on frontend
+                            development training from DEPI, allowing me to build solutions that are both technically
+                            robust and practically effective.
+                        </p>
+                    </div>
+                    <div
+                        class="text-center p-6 bg-white/70 backdrop-blur-sm rounded-lg shadow-md transition-transform duration-300 hover:-translate-y-2">
+                        <div class="text-4xl mb-4">🚀</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Proactive & Driven Learner</h3>
+                        <p class="text-gray-600">
+                            I don't just wait for opportunities; I create them. My commitment to the DEPI program and
+                            self-study demonstrates a proactive drive to master modern technologies and deliver
+                            high-quality results.
+                        </p>
+                    </div>
+                    <div
+                        class="text-center p-6 bg-white/70 backdrop-blur-sm rounded-lg shadow-md transition-transform duration-300 hover:-translate-y-2">
+                        <div class="text-4xl mb-4">🛡️</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Future-Focused Mindset</h3>
+                        <p class="text-gray-600">
+                            With a growing interest in cybersecurity, I bring a forward-thinking perspective to
+                            development. I understand the importance of building secure, resilient applications from the
+                            ground up.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-20 animated-section">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title text-3xl font-bold text-center mb-12">Skills & Expertise</h2>
+                <div id="skills-grid"
+                    class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 max-w-5xl mx-auto">
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="py-20 animated-section">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title text-3xl font-bold text-center mb-12">Experience</h2>
+                <div class="max-w-3xl mx-auto">
+                    <div class="bg-white/70 backdrop-blur-sm p-8 rounded-xl shadow-md border-l-4 border-teal-500">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">React Frontend Web Developer Intern</h3>
+                                <p class="text-md text-teal-600 font-medium">Digital Egypt Pioneers Initiative (DEPI)
+                                </p>
+                            </div>
+                            <span class="text-sm text-gray-500 font-medium">June 2025 - Present</span>
+                        </div>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2 mt-4">
+                            <li>Mastering core web technologies and modern frontend frameworks like React.js.</li>
+                            <li>Developing a strong understanding of UI/UX principles and component-based design.</li>
+                            <li>Gaining exposure to backend development with Node.js & Express and DevOps with Docker.
+                            </li>
+                            <li>Collaborating in a team environment and enhancing soft skills through coaching and
+                                project simulations.</li>
+                            <li>Currently developing a full-stack Capstone Project integrating frontend, backend, and
+                                cloud services.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-20 animated-section">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title text-3xl font-bold text-center mb-12">My Projects</h2>
+                <div class="max-w-4xl mx-auto">
+                    <div
+                        class="bg-white/70 backdrop-blur-sm rounded-xl shadow-lg overflow-hidden md:flex transform hover:scale-105 transition-transform duration-300">
+                        <div class="md:w-1/2">
+                            <img class="h-64 w-full object-cover"
+                                src="https://placehold.co/600x400/14B8A6/FFFFFF?text=Food+Menu+App"
+                                alt="Food Menu App Screenshot"
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x400/CCCCCC/FFFFFF?text=Image+Not+Found';">
+                        </div>
+                        <div class="p-8 md:w-1/2 flex flex-col justify-center">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Food Menu Single-Page App</h3>
+                            <p class="text-gray-600 mb-4">A responsive and visually appealing one-page application
+                                designed to showcase a list of fruits for sale, emphasizing a clean UI and a
+                                mobile-first approach.</p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span
+                                    class="bg-teal-100 text-teal-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded-full">HTML5</span>
+                                <span
+                                    class="bg-teal-100 text-teal-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded-full">CSS3</span>
+                                <span
+                                    class="bg-teal-100 text-teal-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded-full">Bootstrap
+                                    5</span>
+                                <span
+                                    class="bg-teal-100 text-teal-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded-full">JavaScript</span>
+                            </div>
+                            <a href="https://albarmajy.github.io/Food-Menu-Single-Page/" target="_blank"
+                                rel="noopener noreferrer" class="text-teal-500 font-semibold hover:underline">
+                                View Project →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-20 animated-section">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="section-title text-3xl font-bold mb-4">Contact Me</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto mb-8">
+                    Thank you for visiting! I'm always open to new opportunities and collaborations. Please feel free to
+                    reach out.
+                </p>
+                <div class="flex justify-center items-center space-x-6 text-gray-700">
+                    <a href="mailto:mahmoudsalah120506@gmail.com"
+                        class="hover:text-teal-500 transition-colors text-lg flex items-center gap-2">
+                        <span class="text-2xl">✉️</span>
+                        <span class="hidden sm:inline">mahmoudsalah120506@gmail.com</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/mahmoud-salah" target="_blank" rel="noopener noreferrer"
+                        class="hover:text-teal-500 transition-colors text-lg flex items-center gap-2">
+                        <span class="text-2xl">🔗</span>
+                        <span class="hidden sm:inline">LinkedIn</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white/70 backdrop-blur-sm py-6">
+        <div class="container mx-auto px-6 text-center text-gray-500 text-sm">
+            &copy; 2025 Mahmoud Salah Abdelazim. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const skillsData = [
+                { name: 'HTML5', icon: '🌐' }, { name: 'CSS3', icon: '🎨' }, { name: 'JavaScript', icon: '💻' },
+                { name: 'React.js', icon: '⚛️' }, { name: 'Bootstrap', icon: '🅱️' }, { name: 'Node.js', icon: '⚙️' },
+                { name: 'Express.js', icon: '🚀' }, { name: 'TypeScript', icon: '🔷' }, { name: 'Git & GitHub', icon: '🐙' },
+                { name: 'Docker', icon: '🐳' }, { name: 'UI/UX Principles', icon: '✨' }, { name: 'Problem Solving', icon: '🧠' }
+            ];
+
+            const skillsGrid = document.getElementById('skills-grid');
+            if (skillsGrid) {
+                skillsGrid.innerHTML = skillsData.map(skill => `
+                    <div class="bg-white/70 backdrop-blur-sm p-4 rounded-lg shadow-md text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="text-4xl mb-2">${skill.icon}</div>
+                        <p class="font-medium text-gray-700">${skill.name}</p>
+                    </div>
+                `).join('');
+            }
+
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+
+            const navLinks = document.querySelectorAll('nav a, #mobile-menu a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = e.currentTarget.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        if (!mobileMenu.classList.contains('hidden')) { mobileMenu.classList.add('hidden'); }
+                    }
+                });
+            });
+
+            const headerNavLinks = document.querySelectorAll('header nav a');
+            const animatedSections = document.querySelectorAll('.animated-section');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.2
+            };
+
+            const sectionObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        const link = document.querySelector(`header nav a[href="#${entry.target.id}"]`);
+                        headerNavLinks.forEach(l => l.classList.remove('active'));
+                        if (link) { link.classList.add('active'); }
+                    }
+                });
+            }, observerOptions);
+
+            animatedSections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+
+            const homeSection = document.querySelector('#home.animated-section');
+            if (homeSection) {
+                homeSection.classList.add('is-visible');
+            }
+
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                header.classList.toggle('py-2', window.scrollY > 100);
+                header.classList.toggle('py-4', window.scrollY <= 100);
+            });
+        });
+    </script>
+</body>
+
+</html>
